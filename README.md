@@ -190,7 +190,13 @@ No. It's a community integration that adds evaluation support next to the built-
 No. It's a separate integration with its own entity, and it doesn't install or replace any Python packages.
 
 **What about privacy?**
-On the free tier of the Gemini API, Google may use your inputs to improve its products. Use a paid key for indoor cameras or anything private.
+On the free tier, Google may use your inputs to improve its products. On a paid key it doesn't, but Google still keeps requests for a limited time to check for abuse ([details](https://ai.google.dev/gemini-api/docs/zdr)). So use a paid key for indoor cameras, or skip pictures entirely.
+
+You don't need images at all, by the way. Plain sensor states work fine:
+
+```yaml
+state: "Bedroom lights off, TV off, no motion for 20 minutes, phone charging on the nightstand."
+```
 
 **Which Home Assistant versions are supported?**
 2026.11 and newer, the release that added `ai_task.evaluate`. Older versions don't have the action, so the integration refuses to load there.
