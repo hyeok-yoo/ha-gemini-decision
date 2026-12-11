@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "description": "Gemini API key. Leave it empty to use the key of the Google Generative AI integration, if it is set up.",
+        "description": "Enter your Gemini API key. You can create one in Google AI Studio.",
         "data": {
           "api_key": "API key"
         }

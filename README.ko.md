@@ -62,7 +62,6 @@ Decision 모델은 물어본 형식 그대로 답을 줍니다.
 - **첨부 파일**: 카메라 사진, 음성, 영상, 문서(CSV, PDF 등)를 같이 보낼 수 있습니다.
 - **HA 기본 기능에 그대로 연결**: 2026.11에 생긴 AI 판정 기능(`ai_task.evaluate`)을 그대로 씁니다. 따로 익힐 서비스가 없습니다.
 - **의존성 없음**: 구글 SDK 없이 HTTP로 직접 호출합니다. HA가 쓰는 `google-genai` 버전을 건드리지 않아서 업데이트할 때 꼬일 일이 없습니다.
-- **API 키 재사용**: 기본 Google Generative AI 통합을 이미 쓰고 있다면 키 칸을 비워 두면 됩니다. 키는 서버 안에서만 쓰고 브라우저로 보내지 않습니다.
 - **답 검증**: 보기에 없는 답이나 형식이 틀린 답이 오면 이상한 값을 넘기지 않고 오류를 냅니다.
 - HA 2026.11.0, 2026.12, 개발 브랜치(dev)에서 테스트했습니다.
 
@@ -70,7 +69,7 @@ Decision 모델은 물어본 형식 그대로 답을 줍니다.
 
 1. 위의 **HACS에서 열기** 버튼을 누르고 **Gemini Decision**을 설치한 뒤 HA를 재시작합니다. 버튼이 안 되면 HACS에서 이 리포를 사용자 지정 리포지터리(카테고리: Integration)로 추가하면 됩니다.
    <br>HACS 없이 쓰려면 `custom_components/gemini_decision` 폴더를 `config/custom_components/`에 복사하고 재시작하세요.
-2. **통합 추가** 버튼을 누르거나, 설정 > 기기 및 서비스 > 통합 추가에서 *Gemini Decision*을 찾습니다. [Gemini API 키](https://aistudio.google.com/app/apikey)를 넣고, Google Generative AI 통합의 키를 쓸 거면 비워 둡니다.
+2. **통합 추가** 버튼을 누르거나, 설정 > 기기 및 서비스 > 통합 추가에서 *Gemini Decision*을 찾습니다. [Gemini API 키](https://aistudio.google.com/app/apikey)를 넣습니다.
 3. `ai_task.google_ai_evaluation` 엔티티가 생깁니다. 개발자 도구 > 작업에서 바로 테스트해 볼 수 있습니다.
 
 ```yaml

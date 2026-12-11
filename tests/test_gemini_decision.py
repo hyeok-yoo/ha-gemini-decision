@@ -93,10 +93,10 @@ async def _evaluate(hass: HomeAssistant, questions=QUESTIONS, state="sunny"):
     )
 
 
-async def test_config_flow_shared_key(
+async def test_config_flow_own_key(
     hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
 ) -> None:
-    """An empty key reuses the Google AI key without sending it to the frontend."""
+    """The API key is required and never taken from another integration."""
     MockConfigEntry(
         domain="google_generative_ai_conversation", data={"api_key": "shared"}
     ).add_to_hass(hass)
@@ -104,27 +104,10 @@ async def test_config_flow_shared_key(
     result = await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": SOURCE_USER}
     )
-    assert result["type"] is FlowResultType.FORM
     fields = probatio.to_field_list(
         result["data_schema"], custom_serializer=cv.custom_serializer
     )
-    assert "shared" not in repr(fields)
-    assert fields[0]["required"] is False
-    result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
-    assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["data"] == {"api_key": "shared"}
-    assert result["options"] == {"model": "models/gemini-decision-1"}
-    assert aioclient_mock.mock_calls[0][3] == {"x-goog-api-key": "shared"}
-
-
-async def test_config_flow_own_key(
-    hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
-) -> None:
-    """A typed key wins, and a key is required without the Google AI integration."""
-    aioclient_mock.get(f"{URL}/models?pageSize=1", json={"models": []})
-    result = await hass.config_entries.flow.async_init(
-        DOMAIN, context={"source": SOURCE_USER}
-    )
+    assert fields[0]["required"] is True
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"], {"api_key": "  "}
     )

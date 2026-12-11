@@ -22,9 +22,6 @@ from homeassistant.helpers.selector import (
 from .api import DecisionError, InvalidAuth, async_validate_key
 from .const import CONF_MODEL, DEFAULT_MODEL, DEFAULT_TITLE, DOMAIN, LOGGER
 
-# Reuse the key of the built-in Google Generative AI integration when present
-GOOGLE_AI_DOMAIN = "google_generative_ai_conversation"
-
 
 class GeminiDecisionConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle a config flow for Gemini Decision."""
@@ -35,15 +32,10 @@ class GeminiDecisionConfigFlow(ConfigFlow, domain=DOMAIN):
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Ask for the API key.
-
-        An empty key reuses the Google Generative AI integration's key. It is
-        looked up here, never sent to the frontend as a default value.
-        """
+        """Ask for the API key."""
         errors: dict[str, str] = {}
-        shared_key = self._google_ai_key()
         if user_input is not None:
-            api_key = (user_input.get(CONF_API_KEY) or "").strip() or shared_key
+            api_key = (user_input.get(CONF_API_KEY) or "").strip()
             if not api_key:
                 errors["base"] = "api_key_required"
             else:
@@ -64,22 +56,14 @@ class GeminiDecisionConfigFlow(ConfigFlow, domain=DOMAIN):
                         options={CONF_MODEL: DEFAULT_MODEL},
                     )
 
-        key_field = pb.Optional if shared_key else pb.Required
         schema = pb.Schema(
             {
-                key_field(CONF_API_KEY): TextSelector(
+                pb.Required(CONF_API_KEY): TextSelector(
                     TextSelectorConfig(type=TextSelectorType.PASSWORD)
                 )
             }
         )
         return self.async_show_form(step_id="user", data_schema=schema, errors=errors)
-
-    def _google_ai_key(self) -> str:
-        """Return the Google Generative AI integration's API key, if any."""
-        for entry in self.hass.config_entries.async_entries(GOOGLE_AI_DOMAIN):
-            if key := entry.data.get(CONF_API_KEY):
-                return str(key)
-        return ""
 
     @staticmethod
     @override
