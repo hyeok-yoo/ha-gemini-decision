@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5?style=for-the-badge&logo=homeassistantcommunitystore&logoColor=white" alt="HACS Custom"></a>
+  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Default-41BDF5?style=for-the-badge&logo=homeassistantcommunitystore&logoColor=white" alt="HACS Default"></a>
   <a href="https://github.com/hyeok-yoo/ha-gemini-decision/releases"><img src="https://img.shields.io/github/v/release/hyeok-yoo/ha-gemini-decision?style=for-the-badge&color=4285F4" alt="Release"></a>
   <a href="https://www.home-assistant.io"><img src="https://img.shields.io/badge/Home%20Assistant-2026.11%2B-18BCF2?style=for-the-badge&logo=homeassistant&logoColor=white" alt="Home Assistant 2026.11+"></a>
   <a href="https://ai.google.dev"><img src="https://img.shields.io/badge/Gemini-Decision-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini Decision"></a>
@@ -67,7 +67,7 @@ Decision 모델은 물어본 형식 그대로 답을 줍니다.
 
 ## 설치
 
-1. 위의 **HACS에서 열기** 버튼을 누르고 **Gemini Decision**을 설치한 뒤 HA를 재시작합니다. 버튼이 안 되면 HACS에서 이 리포를 사용자 지정 리포지터리(카테고리: Integration)로 추가하면 됩니다.
+1. 위의 **HACS에서 열기** 버튼을 누르고 **Gemini Decision**을 설치한 뒤 HA를 재시작합니다. 버튼이 안 되면 HACS에서 *Gemini Decision*을 검색하면 됩니다.
    <br>HACS 없이 쓰려면 `custom_components/gemini_decision` 폴더를 `config/custom_components/`에 복사하고 재시작하세요.
 2. **통합 추가** 버튼을 누르거나, 설정 > 기기 및 서비스 > 통합 추가에서 *Gemini Decision*을 찾습니다. [Gemini API 키](https://aistudio.google.com/app/apikey)를 넣습니다.
 3. `ai_task.google_ai_evaluation` 엔티티가 생깁니다. 개발자 도구 > 작업에서 바로 테스트해 볼 수 있습니다.
